@@ -1,0 +1,472 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aftershock | The Dark Pool</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#e5e2e1",
+              "on-primary-fixed": "#002203",
+              "on-surface": "#e5e2e1",
+              "on-tertiary-container": "#7a5b3c",
+              "secondary-container": "#8f0193",
+              "on-primary-fixed-variant": "#00530e",
+              "on-error": "#690005",
+              "surface-container-low": "#1c1b1b",
+              "secondary-fixed-dim": "#ffaaf7",
+              error: "#ffb4ab",
+              "on-tertiary-fixed-variant": "#5d4124",
+              "error-container": "#93000a",
+              "surface-dim": "#131313",
+              "outline-variant": "#3b4b37",
+              "tertiary-fixed": "#ffdcbd",
+              "secondary-fixed": "#ffd7f7",
+              "tertiary-container": "#ffd5ae",
+              "primary-fixed": "#72ff70",
+              "inverse-primary": "#006e16",
+              secondary: "#ffaaf7",
+              outline: "#84967e",
+              "on-error-container": "#ffdad6",
+              "primary-fixed-dim": "#00e639",
+              "surface-container-highest": "#353534",
+              "surface-variant": "#353534",
+              background: "#131313",
+              "on-secondary-fixed-variant": "#800084",
+              "on-secondary": "#5a005d",
+              "on-secondary-fixed": "#380039",
+              "on-surface-variant": "#b9ccb2",
+              "on-primary": "#003907",
+              "tertiary-fixed-dim": "#e7bf99",
+              "surface-tint": "#00e639",
+              "surface-container": "#201f1f",
+              surface: "#131313",
+              "primary-container": "#00ff41",
+              "surface-bright": "#3a3939",
+              "inverse-on-surface": "#313030",
+              "on-primary-container": "#007117",
+              "on-tertiary": "#442b10",
+              primary: "#ebffe2",
+              "on-secondary-container": "#ffa3f7",
+              "inverse-surface": "#e5e2e1",
+              tertiary: "#fff8f4",
+              "on-tertiary-fixed": "#2c1701",
+              "surface-container-high": "#2a2a2a",
+              "surface-container-lowest": "#0e0e0e",
+            },
+            fontFamily: {
+              headline: ["Newsreader"],
+              body: ["Inter"],
+              label: ["Space Grotesk"],
+            },
+            borderRadius: {
+              DEFAULT: "0rem",
+              lg: "0rem",
+              xl: "0rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #131313;
+        color: #e5e2e1;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      .grid-overlay {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(229, 226, 225, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(229, 226, 225, 0.03) 1px,
+            transparent 1px
+          );
+        background-size: 40px 40px;
+      }
+      .tremor-line {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #00ff41, transparent);
+        width: 100%;
+        opacity: 0.3;
+      }
+      .glass-panel {
+        background: rgba(28, 27, 27, 0.6);
+        backdrop-filter: blur(40px);
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 200,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Grid Background -->
+    <div class="fixed inset-0 grid-overlay pointer-events-none z-0"></div>
+    <!-- Top Navigation -->
+    <nav
+      class="fixed top-0 w-full z-50 bg-[#0E0E0E]/60 backdrop-blur-xl flex justify-between items-center px-12 py-6 max-w-full mx-auto"
+    >
+      <div
+        class="text-2xl font-['Newsreader'] font-bold text-[#00FF41] tracking-tighter"
+      >
+        Aftershock
+      </div>
+      <div class="hidden md:flex gap-12">
+        <a
+          class="text-[#00FF41] border-b border-[#00FF41] pb-1 font-['Newsreader'] italic font-medium tracking-tight hover:text-[#00FF41] transition-colors duration-300"
+          href="#"
+          >The Dark Pool</a
+        >
+        <a
+          class="text-white/60 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#00FF41] transition-colors duration-300"
+          href="#"
+          >Ground Truth</a
+        >
+        <a
+          class="text-white/60 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#00FF41] transition-colors duration-300"
+          href="#"
+          >Executive Signal</a
+        >
+      </div>
+      <button
+        class="bg-[#00ff41] text-[#007117] px-6 py-2 font-['Space_Grotesk'] uppercase text-xs font-bold tracking-widest active:opacity-80 active:scale-95 transition-all"
+      >
+        Request Access
+      </button>
+    </nav>
+    <main class="relative z-10 pt-32">
+      <!-- Hero Section -->
+      <section class="px-12 md:px-24 mb-32 max-w-7xl">
+        <div class="flex items-center gap-4 mb-8">
+          <span class="w-12 h-[1px] bg-primary-container"></span>
+          <span
+            class="font-label text-primary-container text-xs uppercase tracking-[0.3em]"
+            >Institutional Grade Intelligence</span
+          >
+        </div>
+        <h1
+          class="font-headline italic text-5xl md:text-8xl leading-tight mb-12 tracking-tight max-w-4xl"
+        >
+          Bloomberg reports the earthquake.
+          <span class="text-primary-container"
+            >Aftershock detects the tremors.</span
+          >
+        </h1>
+        <p
+          class="font-body text-xl md:text-2xl text-on-surface-variant max-w-2xl mb-16 leading-relaxed"
+        >
+          Where Smart Money Finds Problems Before They Become News.
+        </p>
+        <div class="flex items-center gap-8">
+          <button
+            class="bg-primary-container text-on-primary-container px-10 py-4 font-label uppercase text-sm font-bold tracking-[0.1em] hover:brightness-110 transition-all"
+          >
+            Initialize Terminal
+          </button>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-2 h-2 bg-primary-container rounded-full animate-pulse"
+            ></div>
+            <span
+              class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+              >Live Signal Feed Active</span
+            >
+          </div>
+        </div>
+      </section>
+      <!-- The Dark Pool Analogy Section -->
+      <section class="mb-48">
+        <div class="bg-surface-container-low py-32 px-12 md:px-24">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 gap-24 items-start max-w-7xl mx-auto"
+          >
+            <div>
+              <h2 class="font-headline italic text-4xl mb-12 leading-tight">
+                The Dark Pool of <br />Consumer Intelligence.
+              </h2>
+              <div
+                class="space-y-8 font-body text-on-surface-variant text-lg max-w-lg"
+              >
+                <p>
+                  Aftershock is the dark pool of consumer intelligence. The
+                  signal hiding in plain sight inside public complaint databases
+                  that nobody has organized into actionable intelligence for
+                  investors.
+                </p>
+                <p>
+                  While standard sentiment analysis tracks what people say on
+                  social media, we track where they take legal and regulatory
+                  action. We listen to the ground when it begins to crack, long
+                  before the first tremor is felt on Wall Street.
+                </p>
+              </div>
+            </div>
+            <div
+              class="relative aspect-square border border-outline-variant/20 overflow-hidden bg-surface-container-lowest"
+            >
+              <div class="absolute inset-0 flex flex-col justify-between p-8">
+                <div class="flex justify-between items-start">
+                  <span
+                    class="font-label text-[10px] text-primary-container tracking-[0.2em]"
+                    >DATA_DENSITY: 0.982</span
+                  >
+                  <span
+                    class="font-label text-[10px] text-on-surface-variant tracking-[0.2em]"
+                    >04:00 GMT</span
+                  >
+                </div>
+                <div class="space-y-4">
+                  <div class="tremor-line"></div>
+                  <div class="tremor-line opacity-60"></div>
+                  <div class="tremor-line opacity-20"></div>
+                  <div class="tremor-line opacity-10"></div>
+                </div>
+              </div>
+              <img
+                alt="abstract visualization of high-frequency data waveforms and dark market structures in a high-contrast monochromatic emerald and obsidian style"
+                class="w-full h-full object-cover mix-blend-overlay opacity-40"
+                data-alt="abstract visualization of high-frequency data waveforms and dark market structures in a high-contrast monochromatic emerald and obsidian style"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ1226jY6mXNz6h8x62EYzt2l61aULh_HmM5bDxu9HxxH8Krlu21wSuXjHP6Ndp13uuuQDHRuI16F3XmR3BJjeBW2-AcSETRFG3_60k0aEGk9YOqgIQ4KGK1TGvL1ZEwI4qUIN3aR36PJeZA2OYfLup9Mbm-cjUbHhj7rodlgqhZPy4WcRG53cjBy1yocwPE6kR8KC8jgZ67QwtsLggyd75T9SOk7v3osQSRi_KHYqc9mMhq_zYBW80snIFjf1yKn2N8htrpwXgomu"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 4 High-Investment Industries (Asymmetric Bento) -->
+      <section class="px-12 md:px-24 mb-48 max-w-7xl mx-auto">
+        <div
+          class="flex justify-between items-end mb-16 border-b border-outline-variant/10 pb-8"
+        >
+          <h3 class="font-headline text-3xl italic">Priority Sectors</h3>
+          <span
+            class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest"
+            >Target Analysis Vectors</span
+          >
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto">
+          <!-- Healthcare -->
+          <div
+            class="md:col-span-7 bg-surface-container-low p-10 flex flex-col justify-between group"
+          >
+            <div>
+              <span
+                class="material-symbols-outlined text-primary-container text-3xl mb-8"
+                >medical_services</span
+              >
+              <h4 class="font-headline text-2xl mb-4 italic">Healthcare</h4>
+              <p class="font-body text-on-surface-variant max-w-sm">
+                Detecting regulatory friction and patient safety clusters within
+                private equity-owned provider networks.
+              </p>
+            </div>
+            <div
+              class="mt-12 text-[10px] font-label text-primary-container/40 uppercase tracking-[0.3em]"
+            >
+              Coverage: Tier 1 Assets
+            </div>
+          </div>
+          <!-- Automotive -->
+          <div
+            class="md:col-span-5 bg-surface-container-highest p-10 flex flex-col justify-between"
+          >
+            <div>
+              <span
+                class="material-symbols-outlined text-primary-container text-3xl mb-8"
+                >minor_crash</span
+              >
+              <h4 class="font-headline text-2xl mb-4 italic">Automotive</h4>
+              <p class="font-body text-on-surface-variant">
+                Real-time mapping of manufacturing defects and warranty
+                escalation cycles ahead of recall announcements.
+              </p>
+            </div>
+          </div>
+          <!-- Real Estate -->
+          <div
+            class="md:col-span-5 bg-surface-container-highest p-10 flex flex-col justify-between"
+          >
+            <div>
+              <span
+                class="material-symbols-outlined text-primary-container text-3xl mb-8"
+                >apartment</span
+              >
+              <h4 class="font-headline text-2xl mb-4 italic">Real Estate</h4>
+              <p class="font-body text-on-surface-variant">
+                Monitoring tenant litigation trends and occupancy risk signals
+                in institutional multi-family portfolios.
+              </p>
+            </div>
+          </div>
+          <!-- Home Services -->
+          <div
+            class="md:col-span-7 bg-surface-container-low p-10 flex flex-col justify-between"
+          >
+            <div>
+              <span
+                class="material-symbols-outlined text-primary-container text-3xl mb-8"
+                >home_repair_service</span
+              >
+              <h4 class="font-headline text-2xl mb-4 italic">Home Services</h4>
+              <p class="font-body text-on-surface-variant max-w-sm">
+                Tracking the collapse of service quality in consolidated HVAC,
+                plumbing, and solar maintenance conglomerates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- The 12-Month Advantage -->
+      <section class="mb-48 relative overflow-hidden">
+        <div
+          class="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none"
+        >
+          <img
+            alt="large scale topographical map constructed of glowing green data points and lines against a black background"
+            class="w-full h-full object-cover"
+            data-alt="large scale topographical map constructed of glowing green data points and lines against a black background"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvtx-jR3HCd0qFXZ3NXzCsMyChbBW5HSSPa9cOplYW8dBKUhnsRayQgrNz61LQi9Agns70TyqcQ-yb_SoCuOgLA_L7COP12wiEcC28wckJ0MPPoR6A8xWT9m1aChdzDnBDcOp3_m7l3-B3ZIN3xByNt534yK-AOshQlYJL-ZjRSnjui0QhBm_a4GyMWqJSRd2T61PTahin7wm_ZYelBeNY1Bk2v-w2ojpm046Wk9HVIKs9adyYw847NhGUCiTaB4LBRn4WelD07H16"
+          />
+        </div>
+        <div class="px-12 md:px-24 max-w-7xl mx-auto">
+          <div
+            class="max-w-2xl border-l-4 border-primary-container pl-12 py-12"
+          >
+            <h3
+              class="font-headline text-4xl md:text-5xl italic leading-tight mb-8"
+            >
+              The 12-Month Advantage
+            </h3>
+            <p class="font-body text-xl text-on-surface leading-relaxed mb-12">
+              We tell investors where problems are exploding
+              <span class="text-primary-container font-bold"
+                >6 to 12 months</span
+              >
+              before it becomes public knowledge.
+            </p>
+            <div class="space-y-6">
+              <div class="flex items-center gap-6">
+                <span class="font-label text-primary-container font-bold"
+                  >M0</span
+                >
+                <div class="h-px bg-outline-variant/30 flex-grow"></div>
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-on-surface-variant"
+                  >Complaint Origin Detected</span
+                >
+              </div>
+              <div class="flex items-center gap-6">
+                <span class="font-label text-primary-container font-bold"
+                  >M6</span
+                >
+                <div class="h-px bg-primary-container/40 flex-grow"></div>
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-primary-container"
+                  >Aftershock Signal Locked</span
+                >
+              </div>
+              <div class="flex items-center gap-6">
+                <span class="font-label text-on-surface-variant">M12</span>
+                <div class="h-px bg-outline-variant/30 flex-grow"></div>
+                <span
+                  class="font-label text-xs uppercase tracking-widest text-on-surface-variant"
+                  >Mainstream Media Reporting</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CTA Section -->
+      <section class="px-12 md:px-24 mb-48 text-center">
+        <div
+          class="bg-surface-container-highest/30 py-24 px-8 border border-outline-variant/10 relative overflow-hidden"
+        >
+          <div class="relative z-10">
+            <h2 class="font-headline italic text-4xl mb-8">
+              Secure Terminal Access.
+            </h2>
+            <p class="font-body text-on-surface-variant mb-12 max-w-xl mx-auto">
+              Membership is restricted to institutional partners and sovereign
+              wealth directors. Please provide your professional credentials for
+              verification.
+            </p>
+            <button
+              class="bg-primary-container text-on-primary-container px-12 py-5 font-label uppercase text-sm font-bold tracking-[0.2em] transition-all hover:scale-105 active:scale-95"
+            >
+              Request Access
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="w-full py-12 border-t border-[#1C1B1B] bg-[#0E0E0E] flex flex-col md:flex-row justify-between items-center px-12 gap-8 relative z-20"
+    >
+      <div class="flex flex-col gap-2">
+        <div
+          class="text-[#00FF41] font-bold font-headline italic tracking-tighter"
+        >
+          Aftershock
+        </div>
+        <div
+          class="font-['Space_Grotesk'] uppercase text-[10px] tracking-[0.2em] text-white/40"
+        >
+          © 2026 AFTERSHOCK INTELLIGENCE. CONFIDENTIAL.
+        </div>
+      </div>
+      <div class="flex gap-12">
+        <a
+          class="font-['Space_Grotesk'] uppercase text-[10px] tracking-[0.2em] text-white/40 hover:text-[#00FF41] transition-all hover:underline decoration-1 underline-offset-4"
+          href="#"
+          >Privacy Protocol</a
+        >
+        <a
+          class="font-['Space_Grotesk'] uppercase text-[10px] tracking-[0.2em] text-white/40 hover:text-[#00FF41] transition-all hover:underline decoration-1 underline-offset-4"
+          href="#"
+          >Terms of Engagement</a
+        >
+        <a
+          class="font-['Space_Grotesk'] uppercase text-[10px] tracking-[0.2em] text-white/40 hover:text-[#00FF41] transition-all hover:underline decoration-1 underline-offset-4"
+          href="#"
+          >Terminal Access</a
+        >
+      </div>
+      <div class="flex items-center gap-4">
+        <span
+          class="font-label text-[10px] text-primary-container uppercase tracking-widest"
+          >Sovereign Layer 01</span
+        >
+        <div class="w-1.5 h-1.5 bg-primary-container rounded-full"></div>
+      </div>
+    </footer>
+  </body>
+</html>
